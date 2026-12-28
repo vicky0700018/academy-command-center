@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { HomeSection } from "@/lib/site-data";
 import { dateParts, formatDate, todayIso, useSite } from "@/lib/site-store";
-import { EnquiryForm } from "./EnquiryForm";
+import { EnquiryForm, useOpenAdmissionEnquiry } from "./EnquiryForm";
 import { Icon } from "./Icon";
 import { Img } from "./Img";
 import { Lightbox } from "./Lightbox";
@@ -363,6 +363,7 @@ function Milestones({ s }: { s: HomeSection }) {
 }
 
 function Cta({ s }: { s: HomeSection }) {
+  const openAdmissionEnquiry = useOpenAdmissionEnquiry();
   return (
     <section className="relative overflow-hidden bg-royal py-20 text-offwhite">
       <img src="/images/hero-parade.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-20" />
@@ -372,9 +373,15 @@ function Cta({ s }: { s: HomeSection }) {
           <h2 className="mt-3 text-3xl sm:text-5xl">{s.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-offwhite/80">{s.body}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link to="/admissions" className={btnGold}>
-              Admission Enquiry
-            </Link>
+            {openAdmissionEnquiry ? (
+              <button type="button" onClick={() => openAdmissionEnquiry()} className={btnGold}>
+                Admission Enquiry
+              </button>
+            ) : (
+              <Link to="/admissions" className={btnGold}>
+                Admission Enquiry
+              </Link>
+            )}
             <Link to="/training" className={btnOutlineLight}>
               View Programs
             </Link>

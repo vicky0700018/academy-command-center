@@ -17,7 +17,7 @@ import { FieldInput, FieldValue } from "./FieldInput";
 import type { Field, FormValues } from "./modules";
 import { btnDanger, btnPrimary, btnSmall } from "./styles";
 
-const contentCls = "max-h-[90vh] w-[calc(100%-1.5rem)] max-w-2xl overflow-y-auto";
+const contentCls = "max-h-full w-full max-w-2xl overflow-y-auto";
 
 /** Saves a change and tells the admin whether it worked. */
 export function commit(fn: (d: SiteData) => SiteData, message: string): boolean {

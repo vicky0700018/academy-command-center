@@ -1,12 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSite } from "@/lib/site-store";
+import { useOpenAdmissionEnquiry } from "./EnquiryForm";
 import { Icon } from "./Icon";
 import { Img } from "./Img";
 import { SmartLink } from "./SmartLink";
 import { btnGold, btnOutlineLight, container } from "./ui";
 
+const isAdmissionTarget = (href: string) => {
+  const target = href.trim();
+  return target === "/admissions" || target === "/admissions#enquiry";
+};
+
 export function HeroSlider() {
   const { banners } = useSite();
+  const openAdmissionEnquiry = useOpenAdmissionEnquiry();
   const count = banners.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -54,16 +61,26 @@ export function HeroSlider() {
             )}
             <p className="mt-6 max-w-2xl text-lg text-offwhite/85 sm:text-xl">{b.text}</p>
             <div className="mt-9 flex flex-wrap gap-4">
-              {b.cta1Label && (
-                <SmartLink href={b.cta1Link} className={btnGold}>
-                  {b.cta1Label} <Icon name="arrowRight" className="h-4 w-4" />
-                </SmartLink>
-              )}
-              {b.cta2Label && (
-                <SmartLink href={b.cta2Link} className={btnOutlineLight}>
-                  {b.cta2Label}
-                </SmartLink>
-              )}
+              {b.cta1Label &&
+                (openAdmissionEnquiry && isAdmissionTarget(b.cta1Link) ? (
+                  <button type="button" onClick={() => openAdmissionEnquiry()} className={btnGold}>
+                    {b.cta1Label} <Icon name="arrowRight" className="h-4 w-4" />
+                  </button>
+                ) : (
+                  <SmartLink href={b.cta1Link} className={btnGold}>
+                    {b.cta1Label} <Icon name="arrowRight" className="h-4 w-4" />
+                  </SmartLink>
+                ))}
+              {b.cta2Label &&
+                (openAdmissionEnquiry && isAdmissionTarget(b.cta2Link) ? (
+                  <button type="button" onClick={() => openAdmissionEnquiry()} className={btnOutlineLight}>
+                    {b.cta2Label}
+                  </button>
+                ) : (
+                  <SmartLink href={b.cta2Link} className={btnOutlineLight}>
+                    {b.cta2Label}
+                  </SmartLink>
+                ))}
             </div>
           </div>
         ))}

@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useSite } from "@/lib/site-store";
 import { Emblem } from "./Emblem";
+import { AdmissionEnquiryContext, AdmissionEnquiryDialog } from "./EnquiryForm";
 import { Icon } from "./Icon";
 import { container } from "./ui";
 
@@ -254,18 +255,29 @@ function FloatingButtons() {
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const [enquiryModal, setEnquiryModal] = useState<{ open: boolean; subject: string }>({ open: false, subject: "" });
+  const openAdmissionEnquiry = useCallback((subject = "") => {
+    setEnquiryModal({ open: true, subject });
+  }, []);
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:text-navy">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main" className="flex-1">
-        {children}
-      </main>
-      <Footer />
-      <FloatingButtons />
-    </div>
+    <AdmissionEnquiryContext.Provider value={openAdmissionEnquiry}>
+      <div className="flex min-h-screen flex-col bg-background">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:text-navy">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <FloatingButtons />
+        <AdmissionEnquiryDialog
+          open={enquiryModal.open}
+          defaultSubject={enquiryModal.subject}
+          onOpenChange={(open) => setEnquiryModal((s) => ({ ...s, open }))}
+        />
+      </div>
+    </AdmissionEnquiryContext.Provider>
   );
 }
 

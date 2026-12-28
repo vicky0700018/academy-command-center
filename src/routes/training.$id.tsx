@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useOpenAdmissionEnquiry } from "@/components/site/EnquiryForm";
 import { Icon } from "@/components/site/Icon";
 import { NotFoundBlock, PageHero, Paragraphs, SiteLayout } from "@/components/site/SiteLayout";
 import { btnGold, container } from "@/components/site/ui";
@@ -10,6 +11,22 @@ export const Route = createFileRoute("/training/$id")({
   head: () => pageHead("Program Details", "Course description, duration, modules and learning outcomes."),
   component: ProgramPage,
 });
+
+function ProgramEnquiryButton({ title }: { title: string }) {
+  const openAdmissionEnquiry = useOpenAdmissionEnquiry();
+  if (!openAdmissionEnquiry) {
+    return (
+      <Link to="/admissions" className={`${btnGold} mt-8 w-full`}>
+        Admission Enquiry
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={() => openAdmissionEnquiry(title)} className={`${btnGold} mt-8 w-full`}>
+      Admission Enquiry
+    </button>
+  );
+}
 
 function ProgramPage() {
   const { id } = Route.useParams();
@@ -60,9 +77,7 @@ function ProgramPage() {
               <dd className="font-display text-2xl">{p.modules.length}</dd>
             </div>
           </dl>
-          <Link to="/admissions" className={`${btnGold} mt-8 w-full`}>
-            Admission Enquiry
-          </Link>
+          <ProgramEnquiryButton title={p.title} />
         </aside>
       </section>
     </SiteLayout>
