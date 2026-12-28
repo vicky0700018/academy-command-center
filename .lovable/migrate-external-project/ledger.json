@@ -1,0 +1,5 @@
+[
+  {"capability":"code","source":"github vicky0700018/academy-of-service","outcome":"migrate","status":"copying","next_action":"finish admin dashboard"},
+  {"capability":"schema, records, auth identities, secrets, endpoints, schedules","source":"none detected (browser localStorage only)","outcome":"not applicable","status":"verified absent","next_action":null},
+  {"capability":"demo admin login","source":"client-side","outcome":"keep","status":"pending check","next_action":"browser test"}
+]
